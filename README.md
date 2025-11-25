@@ -1,3 +1,1 @@
-# IQP-Project
-
-# VQA Advection-Diffusion Equation Solver
+# IQP-Project: VQA Advection-Diffusion Equation Solver
