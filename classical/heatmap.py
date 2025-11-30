@@ -10,11 +10,11 @@ x = np.linspace(-L, L, N)
 v = 5.0          # advection speed
 D = 0.5         # diffusion coefficient
 dt = 0.001       # time step (small for stability)
-steps = 100      # time steps
+steps = 200      # time steps
 
 # Initial delta-like pulse
 c = np.zeros(N)
-c[N//2] = 1.0 / dx 
+c[N//2] = 1.0
 
 def step(u):
     un = u.copy()

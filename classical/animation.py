@@ -12,14 +12,14 @@ x = np.linspace(-L, L, N, endpoint=False)
 v = 5.0       # advection speed
 D = 0.5      # diffusion coefficient
 dt = 0.001    # timestep
-steps = 100   # number of time steps in animation
+steps = 200   # number of time steps in animation
 
 # Stability note:
 # For diffusion: D dt / dx^2 < 1/2  → OK here.
 
 # --- Initial condition: discrete delta ---
 c = np.zeros(N)
-c[4] = 1.0 / dx   # normalized discrete spike
+c[4] = 1.0 # normalized discrete spike
 
 
 # --- Time evolution (1 step) ---
@@ -48,16 +48,22 @@ ax.set_ylabel("u(x,t)")
 ax.set_title("1D Advection–Diffusion (N=8)")
 
 # --- Animation update function ---
-def update(frame):
-    global c
-    c = step(c)
+def update(frame, c):
+    #global c
+    c[:] = step(c)
     line.set_ydata(c)
 
     time = frame*dt
-    #ax.set_title(f"t = {time:.3f}")
     ax.set_title(f"t = {time:.3f}")
-    return line,
+    return line
 
-#ani = FuncAnimation(fig, update, frames=steps, interval=30, blit=True)
-ani = FuncAnimation(fig, update, frames=steps, interval=30)
+ani = FuncAnimation(
+        fig, 
+        update, 
+        fargs=(c,), 
+        frames=steps, 
+        interval=30, 
+        repeat=False
+    )
+#ani = FuncAnimation(fig, update, fargs=(c,), frames=steps, interval=30)
 plt.show()
