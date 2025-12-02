@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
 # --- Grid setup ---
-N = 8
+N = 16
 L = 0.5
 dx = 2 * L / N
 x = np.linspace(-L, L, N, endpoint=False)
@@ -19,7 +19,7 @@ steps = 200   # number of time steps in animation
 
 # --- Initial condition: discrete delta ---
 c = np.zeros(N)
-c[4] = 1.0 # normalized discrete spike
+c[N//2] = 1.0 # normalized discrete spike
 
 
 # --- Time evolution (1 step) ---
@@ -45,7 +45,7 @@ line, = ax.plot(x, c, marker='o')
 ax.set_ylim(0, np.max(c) * 1.2)
 ax.set_xlabel("x")
 ax.set_ylabel("u(x,t)")
-ax.set_title("1D Advection–Diffusion (N=8)")
+ax.set_title("1D Advection–Diffusion (N=16)")
 
 # --- Animation update function ---
 def update(frame, c):
