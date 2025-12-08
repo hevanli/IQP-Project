@@ -2,10 +2,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Parameters
-N = 16            # VERY low spatial resolution
+N = 8            # VERY low spatial resolution
 L = 0.5
 dx = 2 * L / N
-x = np.linspace(-L, L, N)
+x = np.linspace(-L, L, N,endpoint=False)
 
 v = 5.0          # advection speed
 D = 0.5         # diffusion coefficient
@@ -15,6 +15,7 @@ steps = 100      # time steps
 # Initial delta-like pulse
 c = np.zeros(N)
 c[N//2] = 1.0
+print(c)
 
 def step(u):
     un = u.copy()
@@ -49,7 +50,7 @@ plt.imshow(
 
 plt.xlabel("x")
 plt.ylabel("time")
-plt.title("Advection–Diffusion (N = 16 Spatial Points)")
+plt.title("Advection–Diffusion (N = 8 Spatial Points)")
 plt.colorbar(label="Concentration")
 
 plt.show()
